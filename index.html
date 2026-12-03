@@ -80,14 +80,34 @@
     const empty = document.getElementById('empty');
     const summary = document.getElementById('summary');
 
+    // items: { id: string, text: string, done: boolean }[]
     let items = load();
 
+    function createId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    // 저장값이 깨졌거나 형식이 달라도 앱이 멈추지 않게, 쓸 수 있는 항목만 골라 형식을 맞춘다.
     function load() {
+      let data;
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        data = JSON.parse(localStorage.getItem(STORAGE_KEY));
       } catch {
         return [];
       }
+      if (!Array.isArray(data)) return [];
+
+      const seenIds = new Set();
+      const valid = [];
+      for (const raw of data) {
+        if (!raw || typeof raw !== 'object') continue;
+        if (typeof raw.text !== 'string' || !raw.text.trim()) continue;
+        let id = typeof raw.id === 'string' && raw.id ? raw.id : createId();
+        while (seenIds.has(id)) id = createId();
+        seenIds.add(id);
+        valid.push({ id, text: raw.text.trim(), done: raw.done === true });
+      }
+      return valid;
     }
 
     function save() {
@@ -126,7 +146,7 @@
     }
 
     function addItem(text) {
-      items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, done: false });
+      items.push({ id: createId(), text, done: false });
       save();
       render();
     }
