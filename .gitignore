@@ -1,0 +1,4 @@
+# Playwright MCP 테스트 중 생기는 파일(스냅숏, 스크린숏, 콘솔 기록)
+.playwright-mcp/
+test-results/
+playwright-report/
