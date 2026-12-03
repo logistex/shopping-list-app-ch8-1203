@@ -124,7 +124,7 @@
         checkbox.type = 'checkbox';
         checkbox.checked = item.done;
         checkbox.setAttribute('aria-label', item.text + ' 체크');
-        checkbox.addEventListener('change', () => toggleItem(item.id));
+        checkbox.addEventListener('change', () => setItemDone(item.id, checkbox.checked));
 
         const text = document.createElement('span');
         text.className = 'text';
@@ -145,24 +145,36 @@
       summary.textContent = items.length ? `전체 ${items.length}개 · 완료 ${doneCount}개` : '';
     }
 
+    // 다른 탭이 저장한 내용을 덮어쓰지 않도록, 바꾸기 직전에 저장된 최신 목록을 다시 읽는다.
     function addItem(text) {
+      items = load();
       items.push({ id: createId(), text, done: false });
       save();
       render();
     }
 
-    function toggleItem(id) {
+    // 체크 상자에 보이는 상태(done)를 그대로 저장한다. 뒤집기(!done)로 하면 다른 탭과 어긋날 수 있다.
+    function setItemDone(id, done) {
+      items = load();
       const item = items.find(i => i.id === id);
-      if (item) item.done = !item.done;
+      if (item) item.done = done;
       save();
       render();
     }
 
     function deleteItem(id) {
-      items = items.filter(i => i.id !== id);
+      items = load().filter(i => i.id !== id);
       save();
       render();
     }
+
+    // 다른 탭에서 목록을 바꾸면 이 탭의 화면도 바로 맞춘다.
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY || e.key === null) {
+        items = load();
+        render();
+      }
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
