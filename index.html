@@ -107,7 +107,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
   <script>
     // Supabase 프로젝트 주소와 공개(publishable) 키: 브라우저에 보여도 되는 값이며,
-    // 접근 제한은 DB의 RLS 정책이 맡는다(지금은 누구나 허용, 8.5절에서 바꿈).
+    // 접근 제한은 DB의 RLS 정책이 맡는다: 로그인한 사용자가 자기 항목(user_id)만 다룬다.
+    // 새 항목의 user_id는 DB가 기본값 auth.uid()로 채우므로 앱은 보내지 않는다.
     const SUPABASE_URL = 'https://uyoyzrojhucbwkpjoihy.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_PQ_LnkaOjlw-Rd2khVYAzA_Uj9KBqq4';
     const TABLE = 'shop_items';
