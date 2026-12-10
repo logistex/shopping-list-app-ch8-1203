@@ -1,5 +1,6 @@
 -- 쇼핑 리스트 앱의 shop_items 표 (8.4절: 로그인 없이 누구나 쓰는 목록)
 -- Supabase MCP의 apply_migration으로 적용함. 이 파일은 기록용.
+-- 8.5.3절에서 user_id 열과 「자기 항목만」 정책으로 바꿈: migrations/20261210020715_shop_items_owner_only.sql
 
 create table public.shop_items (
   id uuid primary key default gen_random_uuid(),
